@@ -55,7 +55,7 @@ public:
 
         s_loginQueryProcessor.AddCallback(
             LoginDatabase.AsyncQuery(
-                Acore::StringFormat("SELECT `spell_id` FROM `mod_mounts_on_account` WHERE `team_id`={} OR `team_id`=2;", teamId))
+                Acore::StringFormat("SELECT `spell_id` FROM `mod_mounts_on_account` WHERE `account_id`={} AND (`team_id`={} OR `team_id`=2);", player->GetSession()->GetAccountId(), teamId))
             .WithCallback([guid](QueryResult result)
             {
                 Player* p = ObjectAccessor::FindConnectedPlayer(guid);
